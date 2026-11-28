@@ -32,7 +32,11 @@ export const excelFoundations: Lesson[] = [
         title: 'Create and save a workbook',
         steps: [
           {
-            instruction: 'Click **Start**, type `Excel`, then click **Microsoft Excel**.',
+            instruction: 'Click **Start**, then type `Excel`.',
+            detail: 'The search box opens.',
+          },
+          {
+            instruction: 'Click **Microsoft Excel**.',
             detail: 'The Excel start screen opens.',
           },
           {
@@ -304,7 +308,7 @@ export const excelFoundations: Lesson[] = [
     example: {
       title: 'A total that looks too low',
       scenario:
-        'An expense sheet shows a total that looks too low. You click the total cell. The **Formula Bar** shows `=SUM(C2:C10)`, but the data goes to row 15. The formula misses five rows.',
+        'An expense sheet shows a total that looks too low. You click the total cell: the **Formula Bar** shows `=SUM(C2:C10)`, but the data goes to row 15, so the formula misses five rows.',
       takeaway: 'When a number looks wrong, read the **Formula Bar**.',
     },
     guided: {
@@ -901,7 +905,7 @@ export const excelFoundations: Lesson[] = [
                 ],
                 selected: 'A1',
               },
-              caption: 'The header row A1:E1 is selected.',
+              caption: 'Cell A1 is selected.',
             },
           },
           {
@@ -1271,7 +1275,7 @@ export const excelFoundations: Lesson[] = [
             },
           },
           {
-            instruction: 'Click **Date**, choose `14-Mar-2012`, then click **OK**.',
+            instruction: 'Click **Date**, choose `14-Mar-12`, then click **OK**.',
             detail: 'Every date shows the same pattern.',
             ui: {
               workspace: {
@@ -1279,13 +1283,13 @@ export const excelFoundations: Lesson[] = [
                 title: 'Expenses - Excel',
                 cells: [
                   ['Date', 'Item', 'Amount'],
-                  ['1-Jun-2026', 'Printer paper', '1,250.50'],
-                  ['3-Jun-2026', 'Toner', '48.00'],
-                  ['5-Jun-2026', 'Pens', '12.25'],
+                  ['1-Jun-26', 'Printer paper', '1,250.50'],
+                  ['3-Jun-26', 'Toner', '48.00'],
+                  ['5-Jun-26', 'Pens', '12.25'],
                 ],
                 selected: 'A2',
               },
-              caption: 'The dates now share one clear format.',
+              caption: 'The dates now share one clear format; your region may differ.',
             },
           },
           {
@@ -1299,9 +1303,9 @@ export const excelFoundations: Lesson[] = [
                 title: 'Expenses - Excel',
                 cells: [
                   ['Date', 'Item', 'Amount'],
-                  ['1-Jun-2026', 'Printer paper', '1,250.500'],
-                  ['3-Jun-2026', 'Toner', '48.000'],
-                  ['5-Jun-2026', 'Pens', '12.250'],
+                  ['1-Jun-26', 'Printer paper', '1,250.500'],
+                  ['3-Jun-26', 'Toner', '48.000'],
+                  ['5-Jun-26', 'Pens', '12.250'],
                 ],
                 selected: 'C2',
               },
@@ -1319,9 +1323,9 @@ export const excelFoundations: Lesson[] = [
                 title: 'Expenses - Excel',
                 cells: [
                   ['Date', 'Item', 'Amount'],
-                  ['1-Jun-2026', 'Printer paper', '1,250.50'],
-                  ['3-Jun-2026', 'Toner', '48.00'],
-                  ['5-Jun-2026', 'Pens', '12.25'],
+                  ['1-Jun-26', 'Printer paper', '1,250.50'],
+                  ['3-Jun-26', 'Toner', '48.00'],
+                  ['5-Jun-26', 'Pens', '12.25'],
                 ],
                 selected: 'C2',
               },
@@ -1329,7 +1333,7 @@ export const excelFoundations: Lesson[] = [
             },
           },
         ],
-        result: 'The dates look the same, and every amount shows a currency symbol.',
+        result: 'The dates look the same, and every amount has a consistent format.',
       },
       {
         title: 'Fix a percentage and a narrow column',
@@ -1362,7 +1366,7 @@ export const excelFoundations: Lesson[] = [
             },
           },
           {
-            instruction: 'Select `A1:A2`, then click **Percentage**.',
+            instruction: 'Select `A1:A2`, then click **Percent Style**.',
             detail: 'Both cells show `15%`.',
             ui: {
               tab: 'home',
@@ -1393,7 +1397,7 @@ export const excelFoundations: Lesson[] = [
             },
           },
           {
-            instruction: 'Click **Accounting Number Format**.',
+            instruction: 'Click `C1`, then click **Accounting Number Format**.',
             detail: 'The cell shows `#####`.',
             ui: {
               tab: 'home',
@@ -1738,7 +1742,7 @@ export const excelFoundations: Lesson[] = [
     example: {
       title: 'The list that lost its names',
       scenario:
-        'An assistant selects only the **Name** column and clicks **Sort A to Z**. The names move, but the departments stay behind. The list is now wrong. Undo restores it, and sorting from inside the list prevents the mistake.',
+        'An assistant selects only the **Name** column and clicks **Sort A to Z**. The names move but the departments stay behind, so the list is now wrong; undo restores it, and sorting from inside the list prevents the mistake.',
       takeaway: 'Sort whole rows, never one column.',
     },
     guided: {
@@ -1932,6 +1936,7 @@ export const excelFoundations: Lesson[] = [
                   ['', 'Total', '', '255.49'],
                 ],
                 selected: 'D5',
+                formula: '=SUBTOTAL(109,[Amount])',
               },
               caption: 'The Formula Bar shows the structured reference.',
             },
@@ -1943,7 +1948,7 @@ export const excelFoundations: Lesson[] = [
         title: 'Use a structured reference',
         steps: [
           {
-            instruction: 'Click an empty cell one row below the table.',
+            instruction: 'Click an empty cell two rows below the table.',
             detail: 'The formula will sit outside the table.',
           },
           {

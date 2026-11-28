@@ -15,11 +15,11 @@ export const excelFormulas: Lesson[] = [
       'Copy a formula with the fill handle',
       'Read the Formula Bar and a common error',
     ],
-    why: 'A total built from cells updates itself when a number changes. You save time and avoid mistakes.',
+    why: 'A total built from cells updates itself. You save time and avoid mistakes.',
     explain: [
-      'A formula is a calculation in a cell. Every formula starts with `=`.',
-      'A cell reference is a cell address, such as `B2`. `=B2*C2` multiplies the two values. Change a value and the result updates.',
-      'The cell shows the result. The Formula Bar shows the formula. An error such as `#DIV/0!` means Excel cannot calculate.',
+      'A formula is a calculation in a cell. Every formula starts with `=`. Without `=`, Excel treats it as text.',
+      'A cell reference is a cell address, such as `B2`. `=B2*C2` multiplies the two values. Change a value and it updates.',
+      'The cell shows the result. The Formula Bar shows the formula. `#VALUE!` means text in a calculation; `#NAME?` means a misspelled function.',
     ],
     terms: [
       { term: 'Formula', definition: 'A calculation in a cell. It starts with =.' },
@@ -33,7 +33,6 @@ export const excelFormulas: Lesson[] = [
         steps: [
           {
             instruction: 'Type `Item`, `Qty`, `Price`, and `Total` in row 1.',
-            detail: 'Use `A1` to `D1`.',
             ui: {
               workspace: {
                 kind: 'sheet',
@@ -73,12 +72,11 @@ export const excelFormulas: Lesson[] = [
                 selected: 'D2',
                 formula: '=B2*C2',
               },
-              caption: 'The Formula Bar shows the formula; the cell shows the result.',
             },
           },
           {
-            instruction: 'Click `D2` and look at the Formula Bar.',
-            detail: 'It shows `=B2*C2`.',
+            instruction: 'Press `F2` to edit the formula.',
+            detail: 'The Formula Bar shows `=B2*C2`. Press `Esc` to close.',
             ui: {
               workspace: {
                 kind: 'sheet',
@@ -94,7 +92,6 @@ export const excelFormulas: Lesson[] = [
           },
           {
             instruction: 'Drag the fill handle from `D2` down to `D4`.',
-            detail: 'Rows 3 and 4 calculate too.',
             ui: {
               workspace: {
                 kind: 'sheet',
@@ -556,7 +553,7 @@ export const excelFormulas: Lesson[] = [
     why: 'Totals and averages answer most office questions. They update when the numbers change, so your report stays current.',
     explain: [
       'A function is a ready-made formula with a name. `SUM` adds a range: `=SUM(B2:B6)`.',
-      '`AVERAGE` gives the mean. `MIN` gives the smallest value. `MAX` gives the largest.',
+      '`AVERAGE` gives the mean. `MIN` gives the smallest value. `MAX` gives the largest. Dates are numbers underneath, so `MIN` and `MAX` work on dates too.',
       'AutoSum writes a SUM formula for you. Press `Alt + =` and check the range. These functions ignore text and empty cells; AVERAGE includes zeros.',
     ],
     terms: [
@@ -614,7 +611,7 @@ export const excelFormulas: Lesson[] = [
                   ['Power', '80'],
                   ['Paper', '200'],
                   ['Water', '50'],
-                  ['', ''],
+                  ['', '=SUM(B2:B5)'],
                 ],
                 selected: 'B6',
                 formula: '=SUM(B2:B5)',
@@ -650,12 +647,12 @@ export const excelFormulas: Lesson[] = [
                 kind: 'sheet',
                 title: 'Expenses - Excel',
                 cells: [
-                  ['Expense', 'Amount'],
-                  ['Rent', '120'],
-                  ['Power', '80'],
-                  ['Paper', '200'],
-                  ['Water', '50'],
-                  ['', '450'],
+                  ['Expense', 'Amount', '', '', ''],
+                  ['Rent', '120', '', '', '112.5'],
+                  ['Power', '80', '', '', ''],
+                  ['Paper', '200', '', '', ''],
+                  ['Water', '50', '', '', ''],
+                  ['', '450', '', '', ''],
                 ],
                 selected: 'E2',
                 formula: '=AVERAGE(B2:B5)',
@@ -670,12 +667,12 @@ export const excelFormulas: Lesson[] = [
                 kind: 'sheet',
                 title: 'Expenses - Excel',
                 cells: [
-                  ['Expense', 'Amount'],
-                  ['Rent', '120'],
-                  ['Power', '80'],
-                  ['Paper', '200'],
-                  ['Water', '50'],
-                  ['', '450'],
+                  ['Expense', 'Amount', '', '', ''],
+                  ['Rent', '120', '', '', '112.5'],
+                  ['Power', '80', '', '', '50'],
+                  ['Paper', '200', '', '', ''],
+                  ['Water', '50', '', '', ''],
+                  ['', '450', '', '', ''],
                 ],
                 selected: 'E3',
                 formula: '=MIN(B2:B5)',
@@ -690,12 +687,12 @@ export const excelFormulas: Lesson[] = [
                 kind: 'sheet',
                 title: 'Expenses - Excel',
                 cells: [
-                  ['Expense', 'Amount'],
-                  ['Rent', '120'],
-                  ['Power', '80'],
-                  ['Paper', '200'],
-                  ['Water', '50'],
-                  ['', '450'],
+                  ['Expense', 'Amount', '', '', ''],
+                  ['Rent', '120', '', '', '112.5'],
+                  ['Power', '80', '', '', '50'],
+                  ['Paper', '200', '', '', '200'],
+                  ['Water', '50', '', '', ''],
+                  ['', '450', '', '', ''],
                 ],
                 selected: 'E4',
                 formula: '=MAX(B2:B5)',
@@ -767,7 +764,7 @@ export const excelFormulas: Lesson[] = [
                   ['Mon', '10', 'Mon', '5'],
                   ['Tue', '20', 'Tue', '15'],
                   ['Wed', '30', 'Wed', '25'],
-                  ['', ''],
+                  ['', '=SUM(B2:B4)'],
                 ],
                 selected: 'B5',
                 formula: '=SUM(B2:B4)',
@@ -890,7 +887,7 @@ export const excelFormulas: Lesson[] = [
     explain: [
       '`COUNT` counts cells that contain numbers. `COUNTA` counts every non-empty cell, including text.',
       '`COUNTBLANK` counts empty cells. Use it to find missing phone numbers or dates.',
-      'Counting shows how complete your list is. A full list of names can still have missing data in other columns.',
+      'Counting shows how complete your list is. A full list of names can still have missing data in other columns. The `&` symbol joins text and values: `=COUNTA(A2:A6)&" records"`.',
     ],
     terms: [
       { term: 'COUNT', definition: 'Counts cells that contain numbers only.' },
@@ -1087,16 +1084,16 @@ export const excelFormulas: Lesson[] = [
       'Total matching amounts with `SUMIF`',
       'Use quotes in criteria correctly',
     ],
-    why: 'Office reports often ask who worked overtime, how many were absent, or how much each department spent. These functions answer in seconds.',
+    why: 'Reports often ask who worked overtime or how much each department spent. These functions answer in seconds.',
     explain: [
       '`IF` checks a condition and returns one of two values. Syntax: `=IF(test, value_if_true, value_if_false)`.',
       'Use `>=`, `>`, `<`, `<=`, `=`, or `<>` in the test. Text results need double quotes: `=IF(B2>=40,"Overtime","Standard")`.',
-      '`COUNTIF` counts matching cells: `=COUNTIF(range, criteria)`. `SUMIF` adds matching values: `=SUMIF(range, criteria, sum_range)`.',
+      '`COUNTIF` counts matching cells: `=COUNTIF(range, criteria)`. `SUMIF` adds matching values: `=SUMIF(range, criteria, sum_range)`. Criteria can use wildcards: `"HR*"` matches text that starts with HR.',
     ],
     terms: [
       { term: 'Logical test', definition: 'A condition that is either true or false.' },
-      { term: 'Criteria', definition: 'The value or condition that COUNTIF or SUMIF matches.' },
-      { term: 'Nested IF', definition: 'An IF formula placed inside another IF formula.' },
+      { term: 'Criteria', definition: 'The value COUNTIF or SUMIF matches.' },
+      { term: 'Wildcard', definition: 'A symbol such as * that matches any text.' },
       { term: 'SUMIFS', definition: 'Adds values that meet two or more conditions.' },
     ],
     tutorials: [
@@ -1149,7 +1146,7 @@ export const excelFormulas: Lesson[] = [
                 selected: 'C2',
                 formula: '=IF(B2>=40,"Overtime","Standard")',
               },
-              caption: 'The test is B2>=40. The text answers need double quotes.',
+              caption: 'The test is B2>=40. Text answers need quotes.',
             },
           },
           {
@@ -1226,7 +1223,7 @@ export const excelFormulas: Lesson[] = [
           },
           {
             instruction: 'Click `D2`. Type `=COUNTIF(A2:A6,"Travel")` and press Enter.',
-            detail: 'The result is `3`: three Travel rows.',
+            detail: 'The result is `3`.',
             ui: {
               workspace: {
                 kind: 'sheet',
@@ -1247,7 +1244,7 @@ export const excelFormulas: Lesson[] = [
           },
           {
             instruction: 'Click `D3`. Type `=SUMIF(A2:A6,"Travel",B2:B6)` and press Enter.',
-            detail: 'The result is `330`: 120 + 150 + 60.',
+            detail: 'The result is `330`.',
             ui: {
               workspace: {
                 kind: 'sheet',
@@ -1501,13 +1498,29 @@ export const excelFormulas: Lesson[] = [
             },
           },
         ],
-        result: 'One fixed tax rate applies to every row, no matter how far you copy the formula.',
+        result: 'One fixed tax rate applies to every row.',
       },
       {
         title: 'Build a multiplication grid',
         steps: [
           {
-            instruction: 'Type `1`, `2`, and `3` across `B1:D1` and down `A2:A4`.',
+            instruction: 'Type `1`, `2`, and `3` across `B1:D1`.',
+            ui: {
+              workspace: {
+                kind: 'sheet',
+                title: 'Grid - Excel',
+                cells: [
+                  ['', '1', '2', '3'],
+                  ['', '', '', ''],
+                  ['', '', '', ''],
+                  ['', '', '', ''],
+                ],
+                selected: 'D1',
+              },
+            },
+          },
+          {
+            instruction: 'Type `1`, `2`, and `3` down `A2:A4`.',
             ui: {
               workspace: {
                 kind: 'sheet',
@@ -1654,11 +1667,11 @@ export const excelFormulas: Lesson[] = [
       'Use `XLOOKUP` in Microsoft 365',
       'Replace an error with `IFERROR`',
     ],
-    why: 'Offices keep lists of IDs, products, and departments. A lookup fills in the details once, so nobody types them by hand.',
+    why: 'Offices keep lists of IDs, products, and departments. A lookup fills in details, so nobody types them.',
     explain: [
-      'A lookup uses a value you know to find related information. You know an ID; the lookup returns the department.',
-      '`VLOOKUP` searches the leftmost column: `=VLOOKUP(lookup_value, table_array, col_index_num, FALSE)`. It looks only to the right, and a new column can break the column number.',
-      '`XLOOKUP` searches one column and returns from another: `=XLOOKUP(lookup_value, lookup_array, return_array)`. `IFERROR` replaces an error with a message.',
+      'A lookup uses a value you know to find related information. You know an ID; it returns the department.',
+      '`VLOOKUP` searches the leftmost column: `=VLOOKUP(lookup_value, table_array, col_index_num, FALSE)`. It looks only right, and a new column can break the column number.',
+      '`XLOOKUP` searches one column and returns from another: `=XLOOKUP(lookup_value, lookup_array, return_array)`. Add a fourth value as the missing-match message. `IFERROR` replaces an error with a message. Do not hide real data problems.',
     ],
     terms: [
       { term: 'Lookup', definition: 'Finding related information from a value you know.' },
@@ -1719,7 +1732,7 @@ export const excelFormulas: Lesson[] = [
           },
           {
             instruction: 'Click `E2`. Type `=VLOOKUP(E1,$A$2:$C$5,3,FALSE)` and press Enter.',
-            detail: 'The result is `HR` from column 3.',
+            detail: 'The result is `HR`.',
             ui: {
               workspace: {
                 kind: 'sheet',
@@ -1734,7 +1747,7 @@ export const excelFormulas: Lesson[] = [
                 selected: 'E2',
                 formula: '=VLOOKUP(E1,$A$2:$C$5,3,FALSE)',
               },
-              caption: 'FALSE means exact match. The dollar signs keep the table fixed.',
+              caption: 'FALSE means exact match.',
             },
           },
           {
@@ -1869,7 +1882,7 @@ export const excelFormulas: Lesson[] = [
     example: {
       title: 'One ID, the whole record',
       scenario:
-        'A timesheet asks staff to enter only their employee ID. A VLOOKUP fills in the name and department. When someone changes team, update the table once.',
+        'A timesheet asks staff to enter only their ID. A VLOOKUP fills in the name and department. Update the table once when someone changes team.',
       takeaway: 'Enter the key once, and let Excel fill the rest.',
     },
     guided: {

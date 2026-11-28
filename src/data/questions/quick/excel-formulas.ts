@@ -23,10 +23,10 @@ export const excelFormulasQuick: Question[] = [
   {
     id: 'e3-2-qq1',
     type: 'mcq',
-    prompt: 'Which formula gives 20?',
-    options: ['=2+3*4', '=(2+3)*4', '=2*3+4', '=2+3+4'],
+    prompt: 'What does the `%` sign do to a number in a formula?',
+    options: ['Multiplies it by 100', 'Divides it by 100', 'Rounds it to a whole number', 'Adds 100 to it'],
     answer: 1,
-    explanation: 'Brackets calculate first: 2 + 3 = 5, then 5 × 4 = 20. Without brackets, multiplication happens first.',
+    explanation: 'Percent means per hundred, so `=10%` is stored as 0.1. Formatting as Percent only changes how the number looks.',
     lessonId: 'e3-2',
   },
   {
@@ -59,10 +59,10 @@ export const excelFormulasQuick: Question[] = [
   {
     id: 'e3-4-qq1',
     type: 'mcq',
-    prompt: 'A column contains phone numbers stored as text. Which function counts how many phone cells are filled?',
-    options: ['COUNT', 'SUM', 'AVERAGE', 'COUNTA'],
-    answer: 3,
-    explanation: 'COUNTA counts all non-empty cells, including text. COUNT would count only numbers.',
+    prompt: 'What does `=COUNT(A2:A6)` return when every cell in the range contains text?',
+    options: ['0', '5', 'The number of text cells', '#VALUE!'],
+    answer: 0,
+    explanation: 'COUNT counts numeric cells only. Text values are ignored, so the result is 0.',
     lessonId: 'e3-4',
   },
   {
