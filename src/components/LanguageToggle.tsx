@@ -27,7 +27,7 @@ export default function LanguageToggle({ className = '' }: LanguageToggleProps) 
       onClick={() => setLocale(other.id)}
       aria-label={label}
       title={label}
-      className={`inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg border hairline bg-white/40 px-2.5 text-xs font-bold text-muted transition-colors hover:text-[var(--text-strong)] dark:bg-white/5 ${className}`}
+      className={`inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border hairline bg-white/40 px-2.5 text-xs font-bold text-muted transition-colors hover:text-[var(--text-strong)] sm:h-10 sm:min-w-10 dark:bg-white/5 ${className}`}
     >
       <Languages size={15} className="shrink-0" aria-hidden="true" />
       <span lang={other.htmlLang}>{other.short}</span>

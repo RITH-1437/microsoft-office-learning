@@ -192,7 +192,7 @@ export default function WordLabPage() {
                 <Underline size={15} />
               </ToolButton>
               <label
-                className="ml-1 grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-muted transition hover:bg-ink-100 dark:hover:bg-white/10"
+                className="ml-1 grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-muted transition hover:bg-ink-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-word-500 dark:hover:bg-white/10"
                 title={t('lab.word.textColor')}
               >
                 <Palette size={15} />

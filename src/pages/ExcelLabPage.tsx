@@ -181,7 +181,7 @@ export default function ExcelLabPage() {
                     }
                   }}
                   placeholder={t('lab.excel.placeholder')}
-                  className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none placeholder:font-sans placeholder:text-muted"
+                  className="min-w-0 flex-1 rounded bg-transparent px-1.5 py-0.5 font-mono text-xs placeholder:font-sans placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-excel-500"
                   aria-label={t('lab.excel.formulaBar', { cell: selected })}
                 />
               </div>

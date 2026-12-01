@@ -172,7 +172,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="grid h-10 w-10 place-items-center overflow-hidden rounded-lg border hairline bg-white/40 text-muted transition hover:text-[var(--text-strong)] dark:bg-white/5"
+              className="grid h-11 w-11 place-items-center overflow-hidden rounded-lg border hairline bg-white/40 text-muted transition hover:text-[var(--text-strong)] sm:h-10 sm:w-10 dark:bg-white/5"
               aria-label={isDark ? t('theme.toLight') : t('theme.toDark')}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -195,7 +195,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => setOpen(!open)}
-              className="grid h-10 w-10 place-items-center rounded-lg border hairline bg-white/40 text-muted lg:hidden dark:bg-white/5"
+              className="grid h-11 w-11 place-items-center rounded-lg border hairline bg-white/40 text-muted lg:hidden dark:bg-white/5"
               aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
               aria-expanded={open}
               aria-controls="mobile-navigation"

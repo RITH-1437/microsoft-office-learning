@@ -98,7 +98,7 @@ export default function PracticePage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('practice.search')}
-            className="w-full rounded-xl border hairline bg-white/50 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-word-400 dark:bg-white/5 sm:w-64"
+            className="w-full rounded-xl border hairline bg-white/50 py-2 pl-9 pr-3 text-sm transition focus:border-word-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-word-500/40 dark:bg-white/5 sm:w-64"
             aria-label={t('practice.search')}
           />
         </div>
